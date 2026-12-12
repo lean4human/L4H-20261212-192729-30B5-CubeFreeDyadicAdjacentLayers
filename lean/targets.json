@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192729-30B5-CubeFreeDyadicAdjacentLayers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For even positive $m$ coprime to three, if the relative odd-layer density is at least $2/3$, then each adjacent positive-index pair of dyadic layer densities sums to at most one. The final layer is repeated at the final pair.",
+          "title": "Adjacent dyadic layers in projective cube-free sets",
+          "value": "The adjacent layer sums are used in the weighted estimate behind Proposition Two."
+        },
+        "zh": {
+          "statement": "设正偶数 $m$ 与三互素。若奇数层的相对密度至少为 $2/3$，则每对正指标相邻二进层的密度之和至多为一，最后一对重复末层。",
+          "title": "射影立方体自由集合的相邻二进层",
+          "value": "本题对应原文陈述《射影立方体自由集合的相邻二进层》，给出可独立核验的 Lean 命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Žarko Ranđelović"
+        ],
+        "locator": "Section 2, page 3, Lemma 3",
+        "path": "README.md",
+        "prior_credit": "Žarko Ranđelović states and proves this result in the cited edition at Section 2, page 3, Lemma 3.",
+        "revision": "444ab5c96d71f6cdf400a38f2535e12548091518",
+        "sha256": "4b0ea445fb8014b1533cb75de8f769ba937f3d39416677789bdefa12a924274e"
+      },
+      "state": "preparing",
+      "target_digest": "b4c9337b890e198118ac5edf499bc588d5e10122780a31945eb57879a926f578"
+    }
+  }
 }
