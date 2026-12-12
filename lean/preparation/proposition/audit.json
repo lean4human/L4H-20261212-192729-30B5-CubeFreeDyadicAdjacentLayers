@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The final layer is repeated when forming the final adjacent pair. Doubling is bijective there because its subgroup has odd order.",
+      "clause": "source-claim",
+      "conclusion": "If an even residue and its double both lie in the set, three translated odd points give a forbidden cube. Doubling the selected part of one layer excludes its image from the next.",
+      "definitions": "An interior layer consists of residues with valuation exactly its index. The last layer consists of multiples of the largest power of two dividing the modulus.",
+      "dependencies": "The finite count and cardinality ratio use Mathlib residue representatives, divisibility, binary valuation and real division.",
+      "hypotheses": "The odd layer has density at least two thirds. Coprimality with three makes this strict in the averaging argument.",
+      "nonvacuity": "For modulus two and the odd singleton, the premise is satisfied and the positive layer consists of the excluded zero residue.",
+      "quantifiers": "The target quantifies all positive even moduli coprime to three, cube-free sets, and positive layer indices up to the binary valuation of the modulus.",
+      "scope_and_credit": "The exact adjacent-layer inequality and repeated-layer convention occur in Lemma 3 and its preceding definitions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c3569e767fc7f1b38b231e1f694c25a6a7cab340f90fc7b7069f95998922489",
+  "repository": "lean4human/L4H-20261212-192729-30B5-CubeFreeDyadicAdjacentLayers",
+  "reviewer_operation": "site-review-AbcAoSTg5QZGeXdAJlEP5NWYgcGP8TjJnN436lmCjMw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target quantifies all positive even moduli coprime to three, cube-free sets, and positive layer indices up to the binary valuation of the modulus. An interior layer consists of residues with valuation exactly its index. The last layer consists of multiples of the largest power of two dividing the modulus. The odd layer has density at least two thirds. Coprimality with three makes this strict in the averaging argument. If an even residue and its double both lie in the set, three translated odd points give a forbidden cube. Doubling the selected part of one layer excludes its image from the next. The final layer is repeated when forming the final adjacent pair. Doubling is bijective there because its subgroup has odd order. For modulus two and the odd singleton, the premise is satisfied and the positive layer consists of the excluded zero residue. The finite count and cardinality ratio use Mathlib residue representatives, divisibility, binary valuation and real division. The exact adjacent-layer inequality and repeated-layer convention occur in Lemma 3 and its preceding definitions.",
+  "source_digest": "4b0ea445fb8014b1533cb75de8f769ba937f3d39416677789bdefa12a924274e",
+  "target_id": "proposition"
+}

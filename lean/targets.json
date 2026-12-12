@@ -24,6 +24,30 @@
           "value": "本题对应原文陈述《射影立方体自由集合的相邻二进层》，给出可独立核验的 Lean 命题。"
         }
       },
+      "review": {
+        "boundary_cases": "When the modulus has exactly one factor of two the sole tested pair is the final layer with itself.",
+        "correspondence": {
+          "conclusion": "The closed proposition states the full claimed bound or statement for all the source parameters.",
+          "correspondence": "A dyadic layer records an exact two-adic valuation until the valuation of the modulus. The last layer contains every residue divisible by that terminal power and is repeated afterwards.",
+          "definitions": "A projective cube consists of all nonempty sums of three generators. The generators may repeat.",
+          "hypotheses": "The quantified restrictions on the input agree with the arithmetic setting in the fixed edition.",
+          "reviewer": "site-review-AbcAoSTg5QZGeXdAJlEP5NWYgcGP8TjJnN436lmCjMw",
+          "scope": "The adjacent layer sums are used in the weighted estimate behind Proposition Two.",
+          "source_statement": "The point quotation is from Section 2, page 3, Lemma 3 of the cited edition."
+        },
+        "dependencies": "The frozen statement uses the finite set, number theoretic and ordered field definitions from Mathlib.",
+        "domains": "A dyadic layer records an exact two-adic valuation until the valuation of the modulus. The last layer contains every residue divisible by that terminal power and is repeated afterwards.",
+        "evidence": {
+          "audit_sha256": "ce895a7b8c7bafe7b812b5ed3529bbe78be627ee4dd58ab89c09b1924d21af1f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c3569e767fc7f1b38b231e1f694c25a6a7cab340f90fc7b7069f95998922489"
+        },
+        "nonvacuity": "The empty set avoids all cubes. In a nontrivial group, a set with a single element of order at least four also avoids the full projective cube.",
+        "preparer": "site-publication-444ab5c96d71f6cdf400a38f2535e12548091518",
+        "reviewer": "site-review-AbcAoSTg5QZGeXdAJlEP5NWYgcGP8TjJnN436lmCjMw",
+        "source_sha256": "4b0ea445fb8014b1533cb75de8f769ba937f3d39416677789bdefa12a924274e",
+        "target_digest": "b4c9337b890e198118ac5edf499bc588d5e10122780a31945eb57879a926f578"
+      },
       "source": {
         "authors": [
           "Žarko Ranđelović"
@@ -34,7 +58,7 @@
         "revision": "444ab5c96d71f6cdf400a38f2535e12548091518",
         "sha256": "4b0ea445fb8014b1533cb75de8f769ba937f3d39416677789bdefa12a924274e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4c9337b890e198118ac5edf499bc588d5e10122780a31945eb57879a926f578"
     }
   }
