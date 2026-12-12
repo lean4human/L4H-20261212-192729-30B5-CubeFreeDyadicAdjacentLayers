@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\alpha_k+\\alpha_{k+1}\\leq 1",
+      "id": "source-claim",
+      "lean_fragment": "∀ (m : ℕ) [NeZero m], Even m → ¬ 3 ∣ m →\n    ∀ A : Finset (ZMod m), ProjectiveCubeFree A → 2/3 ≤ CubeLayerDensity A 0 →\n      ∀ k : ℕ, 1 ≤ k → k ≤ padicValNat 2 m →\n        CubeLayerDensity A k + CubeLayerDensity A (k + 1) ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-444ab5c96d71f6cdf400a38f2535e12548091518",
+  "reading": {
+    "en": {
+      "contribution": "The adjacent layer sums are used in the weighted estimate behind Proposition Two.",
+      "credit": "Žarko Ranđelović, Sets without projective cubes in cyclic groups, November 2026 arXiv edition, Section 2, page 3, Lemma 3.",
+      "motivation": "The adjacent layer sums are used in the weighted estimate behind Proposition Two.",
+      "statement": "For even positive $m$ coprime to three, if the relative odd-layer density is at least $2/3$, then each adjacent positive-index pair of dyadic layer densities sums to at most one. The final layer is repeated at the final pair.",
+      "title": "Adjacent dyadic layers in projective cube-free sets"
+    },
+    "zh": {
+      "contribution": "将该出处的完整命题写成闭合的 Lean 命题。",
+      "credit": "Žarko Ranđelović，《循环群中不含射影立方体的集合》，二零二六年十一月预印本第一版。Section 2, page 3, Lemma 3。",
+      "motivation": "对《射影立方体自由集合的相邻二进层》作独立核验。",
+      "statement": "设正偶数 $m$ 与三互素。若奇数层的相对密度至少为 $2/3$，则每对正指标相邻二进层的密度之和至多为一，最后一对重复末层。",
+      "title": "射影立方体自由集合的相邻二进层"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192729-30B5-CubeFreeDyadicAdjacentLayers",
+  "review_scope": {
+    "boundary_cases": "When the modulus has exactly one factor of two the sole tested pair is the final layer with itself.",
+    "correspondence": {
+      "conclusion": "The closed proposition states the full claimed bound or statement for all the source parameters.",
+      "correspondence": "A dyadic layer records an exact two-adic valuation until the valuation of the modulus. The last layer contains every residue divisible by that terminal power and is repeated afterwards.",
+      "definitions": "A projective cube consists of all nonempty sums of three generators. The generators may repeat.",
+      "hypotheses": "The quantified restrictions on the input agree with the arithmetic setting in the fixed edition.",
+      "reviewer": "site-review-AbcAoSTg5QZGeXdAJlEP5NWYgcGP8TjJnN436lmCjMw",
+      "scope": "The adjacent layer sums are used in the weighted estimate behind Proposition Two.",
+      "source_statement": "The point quotation is from Section 2, page 3, Lemma 3 of the cited edition."
+    },
+    "dependencies": "The frozen statement uses the finite set, number theoretic and ordered field definitions from Mathlib.",
+    "domains": "A dyadic layer records an exact two-adic valuation until the valuation of the modulus. The last layer contains every residue divisible by that terminal power and is repeated afterwards.",
+    "nonvacuity": "The empty set avoids all cubes. In a nontrivial group, a set with a single element of order at least four also avoids the full projective cube.",
+    "preparer": "site-publication-444ab5c96d71f6cdf400a38f2535e12548091518",
+    "reviewer": "site-review-AbcAoSTg5QZGeXdAJlEP5NWYgcGP8TjJnN436lmCjMw",
+    "source_sha256": "4b0ea445fb8014b1533cb75de8f769ba937f3d39416677789bdefa12a924274e",
+    "target_digest": "b4c9337b890e198118ac5edf499bc588d5e10122780a31945eb57879a926f578"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Žarko Ranđelović"
+    ],
+    "locator": "Section 2, page 3, Lemma 3",
+    "path": "README.md",
+    "prior_credit": "Žarko Ranđelović states and proves this result in the cited edition at Section 2, page 3, Lemma 3.",
+    "revision": "444ab5c96d71f6cdf400a38f2535e12548091518",
+    "sha256": "4b0ea445fb8014b1533cb75de8f769ba937f3d39416677789bdefa12a924274e"
+  },
+  "source_digest": "4b0ea445fb8014b1533cb75de8f769ba937f3d39416677789bdefa12a924274e",
+  "sources": {
+    "README.md": {
+      "sha256": "4b0ea445fb8014b1533cb75de8f769ba937f3d39416677789bdefa12a924274e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ProjectiveCubeFree {G : Type} [AddCommMonoid G] (A : Finset G) : Prop :=\n  ¬ ∃ x y z : G, x ∈ A ∧ y ∈ A ∧ z ∈ A ∧ x + y ∈ A ∧ x + z ∈ A ∧\n    y + z ∈ A ∧ x + y + z ∈ A\n\ndef CubeLayer {m : ℕ} (k : ℕ) (x : ZMod m) : Prop :=\n  let r := padicValNat 2 m\n  if k < r then 2 ^ k ∣ x.val ∧ ¬ 2 ^ (k + 1) ∣ x.val else 2 ^ r ∣ x.val\n\nnoncomputable def CubeLayerDensity {m : ℕ} [NeZero m] (A : Finset (ZMod m)) (k : ℕ) : ℝ := by\n  classical\n  exact ((A.filter (CubeLayer k)).card : ℝ) /\n    (Finset.univ.filter (CubeLayer (m := m) k)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) [NeZero m], Even m → ¬ 3 ∣ m →\n    ∀ A : Finset (ZMod m), ProjectiveCubeFree A → 2/3 ≤ CubeLayerDensity A 0 →\n      ∀ k : ℕ, 1 ≤ k → k ≤ padicValNat 2 m →\n        CubeLayerDensity A k + CubeLayerDensity A (k + 1) ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "b4c9337b890e198118ac5edf499bc588d5e10122780a31945eb57879a926f578"
+  },
+  "target_id": "proposition"
+}
